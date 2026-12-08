@@ -1,9 +1,11 @@
 import { POLIARM_LINES } from "../poliarm";
 import { POLITRI_LINES } from "../politri";
+import { ACOPLADO_LINES } from "../acoplado";
+import { RESONAN_LINES } from "../resonan";
 import { TRIFAS_LINES } from "../trifas";
 
 // Limits of the calculator that the test interpreter does not enforce by itself: a program that breaks one stops on the device.
-describe.each([["POLIARM", POLIARM_LINES], ["TRIFAS", TRIFAS_LINES], ["POLITRI", POLITRI_LINES]] as const)("%s", (_name, lines) => {
+describe.each([["POLIARM", POLIARM_LINES], ["TRIFAS", TRIFAS_LINES], ["POLITRI", POLITRI_LINES], ["RESONAN", RESONAN_LINES], ["ACOPLADO", ACOPLADO_LINES]] as const)("%s", (_name, lines) => {
   test("only the Lists 1 to 26 exist (List 27 is an error on the calculator)", () => {
     const used = new Set<number>();
     for (const l of lines) for (const m of l.matchAll(/List (\d+)/g)) used.add(+m[1]);

@@ -123,3 +123,10 @@ export const pickMenu = (o: { title?: string; items: string[]; choice: string; s
     draw: [...(o.title ? [`Locate 1,1,"${o.title}"`] : []), ...o.items.map((t, i) => `Locate 3,${row0 + i},"${t}"`)],
   });
 };
+
+// A line of a result screen: the label at column 1 and the value, rounded to two decimals, at column `col` (a label is at most col − 1
+// characters long).
+export const resultRow = (r: number, label: string, v: string, col = 10): string[] => [
+  `Locate 1,${r},"${label}"`,
+  `Locate ${col},${r},Intg (${v}×100+0.5)÷100`,
+];

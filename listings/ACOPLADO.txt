@@ -1,0 +1,321 @@
+While 1=1
+1→S:1→Y
+ClrText
+Locate 1,1,"CIRCUITOS ACOPLADOS"
+Locate 3,2,"L1 L2 M K¹"
+Locate 3,3,"BORNES HOMOLOGOS²"
+Locate 3,4,"SERIE ADIT SUST³"
+Locate 3,5,"M DE LA SERIE⁴"
+Locate 3,6,"CIRCUITO ACOPLADO⁵"
+While Y=1
+Locate 1,2," ":Locate 1,3," ":Locate 1,4," ":Locate 1,5," ":Locate 1,6," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 5→S:IfEnd
+If S>5:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=52:Then 3→S:0→Y:IfEnd
+If W=73:Then 4→S:0→Y:IfEnd
+If W=63:Then 5→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→Z
+If Z=0:Then Stop:IfEnd
+If Z=1:Then
+ClrText
+Locate 1,1,"CONEXION I"
+Locate 1,2,"PRIMARIO ALIMENTADO"
+"U1 V"?→A
+"I10 A"?→B
+"U20 V"?→I
+ClrText
+Locate 1,1,"CONEXION II"
+Locate 1,2,"SECUNDARIO ALIMENTADO"
+"U2 V"?→J
+"I20 A"?→K
+"U10 V"?→L
+"F HZ"?→M
+6.28318530717959×M→N
+1000×A÷(N×B)→O
+1000×I÷(N×B)→P
+1000×J÷(N×K)→Q
+1000×L÷(N×K)→R
+√(I×L÷(A×J))→T
+P→U
+If R>P:Then R→U:IfEnd
+100×Abs (P–R)÷U→V
+(P+R)÷2→U
+ClrText
+Locate 1,1,"L1 MH"
+Locate 10,1,Intg (O×100+0.5)÷100
+Locate 1,2,"L2 MH"
+Locate 10,2,Intg (Q×100+0.5)÷100
+Locate 1,3,"M12 MH"
+Locate 10,3,Intg (P×100+0.5)÷100
+Locate 1,4,"M21 MH"
+Locate 10,4,Intg (R×100+0.5)÷100
+Locate 1,5,"K"
+Locate 10,5,Intg (T×100+0.5)÷100
+Locate 1,6,"M MED MH"
+Locate 10,6,Intg (U×100+0.5)÷100
+Locate 1,7,"DIF M %"
+Locate 10,7,Intg (V×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If Z=2:Then
+1→S:1→Y
+ClrText
+Locate 1,1,"METODO"
+Locate 3,2,"AMPERIMETRO¹"
+Locate 3,3,"VOLTIMETRO²"
+While Y=1
+Locate 1,2," ":Locate 1,3," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→X
+While X=0
+Getkey→X
+WhileEnd
+If X=28:Then S–1→S:IfEnd
+If X=37:Then S+1→S:IfEnd
+If S<1:Then 2→S:IfEnd
+If S>2:Then 1→S:IfEnd
+If X=31:Then 0→Y:IfEnd
+If X=72:Then 1→S:0→Y:IfEnd
+If X=62:Then 2→S:0→Y:IfEnd
+If X=71:Then 0→S:0→Y:IfEnd
+If X=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→T
+If T=1:Then
+"I CONEXION I A"?→A
+"I CONEXION II A"?→B
+"U I V 0=IGUAL"?→I
+"U II V 0=IGUAL"?→J
+A→C:B→D
+If I×J>0:Then A÷I→C:B÷J→D:IfEnd
+0→E
+If D<C:Then 1→E:IfEnd
+If D>C:Then 2→E:IfEnd
+ClrText
+Locate 1,1,"I O Y I"
+Locate 10,1,Intg (C×100+0.5)÷100
+Locate 1,2,"I O Y II"
+Locate 10,2,Intg (D×100+0.5)÷100
+If E=0:Then Locate 1,4,"SIN DIFERENCIA":IfEnd
+If E>0:Then Locate 1,4,"HOMOLOGOS LOS BORNES":Locate 1,5,"PUENTEADOS EN LA":IfEnd
+If E=1:Then Locate 1,6,"CONEXION I":IfEnd
+If E=2:Then Locate 1,6,"CONEXION II":IfEnd
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If T=2:Then
+"U1 V"?→A
+"U2 V"?→B
+"U3 V"?→I
+Abs (A–B)→C
+A+B→D
+ClrText
+Locate 1,1,"DIF V"
+Locate 10,1,Intg (C×100+0.5)÷100
+Locate 1,2,"SUMA V"
+Locate 10,2,Intg (D×100+0.5)÷100
+Locate 1,3,"U3 V"
+Locate 10,3,Intg (I×100+0.5)÷100
+If Abs (I–C)≤Abs (I–D):Then Locate 1,5,"LOS BORNES PUENTEADOS":Locate 1,6,"SON HOMOLOGOS":IfEnd
+If Abs (I–C)>Abs (I–D):Then Locate 1,5,"LOS BORNES PUENTEADOS":Locate 1,6,"NO SON HOMOLOGOS":IfEnd
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+IfEnd
+If Z=3:Then
+"L1 MH"?→A
+"L2 MH"?→B
+"M MH"?→I
+A+B+2×I→C
+A+B–2×I→D
+I÷√(A×B)→E
+ClrText
+Locate 1,1,"L ADIT MH"
+Locate 11,1,Intg (C×100+0.5)÷100
+Locate 1,2,"L SUST MH"
+Locate 11,2,Intg (D×100+0.5)÷100
+Locate 1,3,"K"
+Locate 11,3,Intg (E×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If Z=4:Then
+"L ADIT MH"?→A
+"L SUST MH"?→B
+"L1 MH 0=NO"?→I
+(A–B)÷4→C
+(A+B)÷2→D
+0→E:0→F
+If I>0:Then D–I→E:C÷√(I×E)→F:IfEnd
+ClrText
+Locate 1,1,"M MH"
+Locate 10,1,Intg (C×100+0.5)÷100
+Locate 1,2,"SUMA L MH"
+Locate 11,2,Intg (D×100+0.5)÷100
+Locate 1,3,"L2 MH"
+Locate 10,3,Intg (E×100+0.5)÷100
+Locate 1,4,"K"
+Locate 10,4,Intg (F×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If Z=5:Then
+1→S:1→Y
+ClrText
+Locate 1,1,"PUNTOS DEL ACOPLE"
+Locate 3,2,"IGUALES¹"
+Locate 3,3,"CRUZADOS²"
+While Y=1
+Locate 1,2," ":Locate 1,3," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 2→S:IfEnd
+If S>2:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→X
+If X>0:Then
+If X=2:Then –1→X:IfEnd
+"U V"?→A
+"F HZ"?→B
+"R1 OHM"?→I
+"L1 MH"?→J
+"R2 OHM"?→K
+"L2 MH"?→L
+"M MH 0=USAR K"?→M
+If M=0:Then "K COEF"?→M:M×√(J×L)→M:IfEnd
+"R CARGA OHM"?→N
+"X CARGA OHM"?→O
+6.28318530717959×B→P
+P×M÷1000→Q
+P×J÷1000→R
+P×L÷1000+O→T
+K+N→V
+V→C:T→D
+√(C×C+D×D)→U
+0→Y
+If U>0:Then
+Abs (D)→E:Abs (C)→F
+If E>F:Then E→G:F→E:G→F:IfEnd
+E÷F→G
+G÷(1+√(1+G×G))→G
+G÷(1+√(1+G×G))→G
+G×G→H
+1÷15→E
+1÷13–H×E→E
+1÷11–H×E→E
+1÷9–H×E→E
+1÷7–H×E→E
+1÷5–H×E→E
+1÷3–H×E→E
+G×(1–H×E)×4→G
+If Abs (D)>Abs (C):Then 1.5707963267949–G→G:IfEnd
+If C<0:Then 3.14159265358979–G→G:IfEnd
+If D<0:Then –G→G:IfEnd
+G×180÷3.14159265358979→Y
+IfEnd
+Q×Q÷(U×U)→C
+I+C×V→D
+R–C×T→E
+D→S
+D→C:E→D
+√(C×C+D×D)→R
+0→T
+If R>0:Then
+Abs (D)→E:Abs (C)→F
+If E>F:Then E→G:F→E:G→F:IfEnd
+E÷F→G
+G÷(1+√(1+G×G))→G
+G÷(1+√(1+G×G))→G
+G×G→H
+1÷15→E
+1÷13–H×E→E
+1÷11–H×E→E
+1÷9–H×E→E
+1÷7–H×E→E
+1÷5–H×E→E
+1÷3–H×E→E
+G×(1–H×E)×4→G
+If Abs (D)>Abs (C):Then 1.5707963267949–G→G:IfEnd
+If C<0:Then 3.14159265358979–G→G:IfEnd
+If D<0:Then –G→G:IfEnd
+G×180÷3.14159265358979→T
+IfEnd
+A÷R→B
+–T→C
+Q×B÷U→D
+C+90–Y→E
+If X<0:Then E+180→E:IfEnd
+E–360×Intg (E÷360+0.5)→E
+D×√(N×N+O×O)→H
+0→W
+If R>0:Then S÷R→W:IfEnd
+B×B×S→L
+D×D×N→M
+L–M→N
+0→O
+If L>0:Then 100×M÷L→O:IfEnd
+ClrText
+Locate 1,1,"I1 A"
+Locate 10,1,Intg (B×100+0.5)÷100
+Locate 1,2,"I1 GRAD"
+Locate 10,2,Intg (C×100+0.5)÷100
+Locate 1,3,"I2 A"
+Locate 10,3,Intg (D×100+0.5)÷100
+Locate 1,4,"I2 GRAD"
+Locate 10,4,Intg (E×100+0.5)÷100
+Locate 1,5,"U CARGA"
+Locate 10,5,Intg (H×100+0.5)÷100
+Locate 1,6,"Z ENT"
+Locate 10,6,Intg (R×100+0.5)÷100
+Locate 1,7,"FP"
+Locate 10,7,Intg (W×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+ClrText
+Locate 1,1,"P FUENTE"
+Locate 10,1,Intg (L×100+0.5)÷100
+Locate 1,2,"P CARGA"
+Locate 10,2,Intg (M×100+0.5)÷100
+Locate 1,3,"PERDIDAS"
+Locate 10,3,Intg (N×100+0.5)÷100
+Locate 1,4,"RENDIM %"
+Locate 10,4,Intg (O×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+IfEnd
+WhileEnd

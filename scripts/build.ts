@@ -2,10 +2,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { buildG1m } from "../src/lib/casioG1m";
 import { POLIARM_LINES, POLIARM_NAME } from "../src/lib/poliarm";
+import { ACOPLADO_LINES, ACOPLADO_NAME } from "../src/lib/acoplado";
+import { RESONAN_LINES, RESONAN_NAME } from "../src/lib/resonan";
 import { POLITRI_LINES, POLITRI_NAME } from "../src/lib/politri";
 import { TRIFAS_LINES, TRIFAS_NAME } from "../src/lib/trifas";
 
-const PROGRAMS: [string, string[]][] = [[POLIARM_NAME, POLIARM_LINES], [TRIFAS_NAME, TRIFAS_LINES], [POLITRI_NAME, POLITRI_LINES]];
+const PROGRAMS: [string, string[]][] = [[POLIARM_NAME, POLIARM_LINES], [TRIFAS_NAME, TRIFAS_LINES], [POLITRI_NAME, POLITRI_LINES], [RESONAN_NAME, RESONAN_LINES], [ACOPLADO_NAME, ACOPLADO_LINES]];
 
 mkdirSync("g1m", { recursive: true });
 mkdirSync("listings", { recursive: true });
