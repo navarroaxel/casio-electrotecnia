@@ -1,5 +1,7 @@
 import { POLIARM_LINES } from "../poliarm";
 import { POLITRI_LINES } from "../politri";
+import { ACOPLADO_LINES } from "../acoplado";
+import { RESONAN_LINES } from "../resonan";
 import { TRIFAS_LINES } from "../trifas";
 import { stackNeed, statements } from "./stackDepth";
 
@@ -22,7 +24,7 @@ describe("the estimate itself", () => {
   });
 });
 
-describe.each([["POLIARM", POLIARM_LINES], ["TRIFAS", TRIFAS_LINES], ["POLITRI", POLITRI_LINES]] as const)("%s", (_name, lines) => {
+describe.each([["POLIARM", POLIARM_LINES], ["TRIFAS", TRIFAS_LINES], ["POLITRI", POLITRI_LINES], ["RESONAN", RESONAN_LINES], ["ACOPLADO", ACOPLADO_LINES]] as const)("%s", (_name, lines) => {
   test(`no expression needs more than ${MAX_VALUES} values or ${MAX_COMMANDS} commands on the stacks`, () => {
     const bad = statements([...lines])
       .map((st) => ({ st: st.trim(), ...stackNeed(st) }))

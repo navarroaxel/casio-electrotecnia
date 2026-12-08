@@ -1,0 +1,359 @@
+While 1=1
+1→S:1→Y
+ClrText
+Locate 1,1,"RESONANCIA"
+Locate 3,2,"SERIE R L C¹"
+Locate 3,3,"SERIE F0 Q ANCHO²"
+Locate 3,4,"C O L PARA F0³"
+Locate 3,5,"PARALELO R L C⁴"
+Locate 3,6,"BOBINA REAL // C⁵"
+While Y=1
+Locate 1,2," ":Locate 1,3," ":Locate 1,4," ":Locate 1,5," ":Locate 1,6," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→W
+While W=0
+Getkey→W
+WhileEnd
+If W=28:Then S–1→S:IfEnd
+If W=37:Then S+1→S:IfEnd
+If S<1:Then 5→S:IfEnd
+If S>5:Then 1→S:IfEnd
+If W=31:Then 0→Y:IfEnd
+If W=72:Then 1→S:0→Y:IfEnd
+If W=62:Then 2→S:0→Y:IfEnd
+If W=52:Then 3→S:0→Y:IfEnd
+If W=73:Then 4→S:0→Y:IfEnd
+If W=63:Then 5→S:0→Y:IfEnd
+If W=71:Then 0→S:0→Y:IfEnd
+If W=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→Z
+If Z=0:Then Stop:IfEnd
+If Z=1:Then
+"U V"?→A
+"R OHM"?→B
+"L MH 0=NO"?→I
+"C µF 0=NO"?→J
+"F HZ"?→K
+6.28318530717959×K→L
+L×I÷1000→M
+0→N
+If J>0:Then 1000000÷(L×J)→N:IfEnd
+M–N→O
+B→C:O→D
+√(C×C+D×D)→P
+0→Q
+If P>0:Then
+Abs (D)→E:Abs (C)→F
+If E>F:Then E→G:F→E:G→F:IfEnd
+E÷F→G
+G÷(1+√(1+G×G))→G
+G÷(1+√(1+G×G))→G
+G×G→H
+1÷15→E
+1÷13–H×E→E
+1÷11–H×E→E
+1÷9–H×E→E
+1÷7–H×E→E
+1÷5–H×E→E
+1÷3–H×E→E
+G×(1–H×E)×4→G
+If Abs (D)>Abs (C):Then 1.5707963267949–G→G:IfEnd
+If C<0:Then 3.14159265358979–G→G:IfEnd
+If D<0:Then –G→G:IfEnd
+G×180÷3.14159265358979→Q
+IfEnd
+0→R:0→E
+If P>0:Then A÷P→R:B÷P→E:IfEnd
+R×B→T:R×M→U:R×N→V
+R×R×B→X:R×R×O→C:A×R→D
+0→F:0→G:0→H
+If I×J>0:Then
+5032.92121744÷√(I×J)→F
+If B>0:Then 6.28318530717959×F×I÷1000÷B→G:F÷G→H:IfEnd
+IfEnd
+ClrText
+Locate 1,1,"Z OHM"
+Locate 10,1,Intg (P×100+0.5)÷100
+Locate 1,2,"I A"
+Locate 10,2,Intg (R×100+0.5)÷100
+Locate 1,3,"FI GRAD"
+Locate 10,3,Intg (Q×100+0.5)÷100
+Locate 1,4,"UR V"
+Locate 10,4,Intg (T×100+0.5)÷100
+Locate 1,5,"UL V"
+Locate 10,5,Intg (U×100+0.5)÷100
+Locate 1,6,"UC V"
+Locate 10,6,Intg (V×100+0.5)÷100
+Locate 1,7,"FP"
+Locate 10,7,Intg (E×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+ClrText
+Locate 1,1,"P W"
+Locate 10,1,Intg (X×100+0.5)÷100
+Locate 1,2,"Q VAR"
+Locate 10,2,Intg (C×100+0.5)÷100
+Locate 1,3,"S VA"
+Locate 10,3,Intg (D×100+0.5)÷100
+Locate 1,4,"F0 HZ"
+Locate 10,4,Intg (F×100+0.5)÷100
+Locate 1,5,"Q FACTOR"
+Locate 10,5,Intg (G×100+0.5)÷100
+Locate 1,6,"ANCHO HZ"
+Locate 10,6,Intg (H×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If Z=2:Then
+"U V"?→A
+"R OHM"?→B
+"L MH"?→I
+"C µF"?→J
+5032.92121744÷√(I×J)→K
+6.28318530717959×K×I÷1000÷B→L
+K÷L→M
+√(1+1÷(4×L×L))→N
+K×(N+1÷(2×L))→O
+K×(N–1÷(2×L))→P
+A÷B→Q
+L×A→R
+ClrText
+Locate 1,1,"F0 HZ"
+Locate 10,1,Intg (K×100+0.5)÷100
+Locate 1,2,"Q FACTOR"
+Locate 10,2,Intg (L×100+0.5)÷100
+Locate 1,3,"ANCHO HZ"
+Locate 10,3,Intg (M×100+0.5)÷100
+Locate 1,4,"F1 HZ"
+Locate 10,4,Intg (P×100+0.5)÷100
+Locate 1,5,"F2 HZ"
+Locate 10,5,Intg (O×100+0.5)÷100
+Locate 1,6,"I0 A"
+Locate 10,6,Intg (Q×100+0.5)÷100
+Locate 1,7,"UL=UC V"
+Locate 10,7,Intg (R×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If Z=3:Then
+1→S:1→Y
+ClrText
+Locate 1,1,"CALCULAR"
+Locate 3,2,"C PARA RESONAR¹"
+Locate 3,3,"L PARA RESONAR²"
+While Y=1
+Locate 1,2," ":Locate 1,3," "
+Locate 1,S+1,">"
+While Getkey>0:WhileEnd
+0→X
+While X=0
+Getkey→X
+WhileEnd
+If X=28:Then S–1→S:IfEnd
+If X=37:Then S+1→S:IfEnd
+If S<1:Then 2→S:IfEnd
+If S>2:Then 1→S:IfEnd
+If X=31:Then 0→Y:IfEnd
+If X=72:Then 1→S:0→Y:IfEnd
+If X=62:Then 2→S:0→Y:IfEnd
+If X=71:Then 0→S:0→Y:IfEnd
+If X=47:Then 0→S:0→Y:IfEnd
+WhileEnd
+S→T
+If T>0:Then
+"F HZ"?→K
+6.28318530717959×K→L
+L×L→M
+If T=1:Then
+"L MH"?→I
+1000000000÷(M×I)→N
+L×I÷1000→O
+IfEnd
+If T=2:Then
+"C µF"?→J
+1000000000÷(M×J)→N
+1000000÷(L×J)→O
+IfEnd
+ClrText
+If T=1:Then Locate 1,1,"C µF":IfEnd
+If T=2:Then Locate 1,1,"L MH":IfEnd
+Locate 10,1,Intg (N×100+0.5)÷100
+Locate 1,2,"X OHM"
+Locate 10,2,Intg (O×100+0.5)÷100
+Locate 1,3,"F HZ"
+Locate 10,3,Intg (K×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+IfEnd
+If Z=4:Then
+"U V"?→A
+"R OHM 0=NO"?→B
+"L MH 0=NO"?→I
+"C µF 0=NO"?→J
+"F HZ"?→K
+6.28318530717959×K→L
+0→M:0→N
+If B>0:Then A÷B→M:IfEnd
+If I>0:Then 1000×A÷(L×I)→N:IfEnd
+A×L×J÷1000000→O
+N–O→P
+M→C:P→D
+√(C×C+D×D)→Q
+0→R
+If Q>0:Then
+Abs (D)→E:Abs (C)→F
+If E>F:Then E→G:F→E:G→F:IfEnd
+E÷F→G
+G÷(1+√(1+G×G))→G
+G÷(1+√(1+G×G))→G
+G×G→H
+1÷15→E
+1÷13–H×E→E
+1÷11–H×E→E
+1÷9–H×E→E
+1÷7–H×E→E
+1÷5–H×E→E
+1÷3–H×E→E
+G×(1–H×E)×4→G
+If Abs (D)>Abs (C):Then 1.5707963267949–G→G:IfEnd
+If C<0:Then 3.14159265358979–G→G:IfEnd
+If D<0:Then –G→G:IfEnd
+G×180÷3.14159265358979→R
+IfEnd
+A×M→T:A×P→U:A×Q→V
+0→X
+If Q>0:Then M÷Q→X:IfEnd
+0→F:0→G:0→H
+If I×J>0:Then
+5032.92121744÷√(I×J)→F
+If B>0:Then B÷(6.28318530717959×F×I÷1000)→G:F÷G→H:IfEnd
+IfEnd
+ClrText
+Locate 1,1,"IR A"
+Locate 10,1,Intg (M×100+0.5)÷100
+Locate 1,2,"IL A"
+Locate 10,2,Intg (N×100+0.5)÷100
+Locate 1,3,"IC A"
+Locate 10,3,Intg (O×100+0.5)÷100
+Locate 1,4,"I A"
+Locate 10,4,Intg (Q×100+0.5)÷100
+Locate 1,5,"FI GRAD"
+Locate 10,5,Intg (R×100+0.5)÷100
+Locate 1,6,"FP"
+Locate 10,6,Intg (X×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+ClrText
+Locate 1,1,"P W"
+Locate 10,1,Intg (T×100+0.5)÷100
+Locate 1,2,"Q VAR"
+Locate 10,2,Intg (U×100+0.5)÷100
+Locate 1,3,"S VA"
+Locate 10,3,Intg (V×100+0.5)÷100
+Locate 1,4,"F0 HZ"
+Locate 10,4,Intg (F×100+0.5)÷100
+Locate 1,5,"Q FACTOR"
+Locate 10,5,Intg (G×100+0.5)÷100
+Locate 1,6,"ANCHO HZ"
+Locate 10,6,Intg (H×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+If Z=5:Then
+"U V"?→A
+"R BOBINA OHM"?→B
+"L BOBINA MH"?→I
+"C µF 0=NO"?→J
+"F HZ"?→K
+"COS FI OBJ 0=1"?→S
+6.28318530717959×K→L
+L×I÷1000→M
+B×B+M×M→N
+B÷N→O
+M÷N→P
+L×J÷1000000→Q
+P–Q→R
+O→C:R→D
+√(C×C+D×D)→T
+0→V
+If T>0:Then
+Abs (D)→E:Abs (C)→F
+If E>F:Then E→G:F→E:G→F:IfEnd
+E÷F→G
+G÷(1+√(1+G×G))→G
+G÷(1+√(1+G×G))→G
+G×G→H
+1÷15→E
+1÷13–H×E→E
+1÷11–H×E→E
+1÷9–H×E→E
+1÷7–H×E→E
+1÷5–H×E→E
+1÷3–H×E→E
+G×(1–H×E)×4→G
+If Abs (D)>Abs (C):Then 1.5707963267949–G→G:IfEnd
+If C<0:Then 3.14159265358979–G→G:IfEnd
+If D<0:Then –G→G:IfEnd
+G×180÷3.14159265358979→V
+IfEnd
+A×T→U
+A÷√(N)→X
+A×Q→C
+A×A×O→D
+A×A×R→E
+A×U→F
+0→G
+If F>0:Then D÷F→G:IfEnd
+0→H
+If I×J>0:Then
+1000000000÷(I×J)–1000000×B×B÷(I×I)→M
+If M>0:Then √(M)÷6.28318530717959→H:IfEnd
+IfEnd
+If S>1:Then 1→S:IfEnd
+0→Y
+If S>0:Then √(Abs (1÷(S×S)–1))→Y:IfEnd
+1000000×(P–O×Y)÷L→W
+If W<0:Then 0→W:IfEnd
+0→M
+If B>0:Then N÷B→M:IfEnd
+ClrText
+Locate 1,1,"I BOB A"
+Locate 10,1,Intg (X×100+0.5)÷100
+Locate 1,2,"I C A"
+Locate 10,2,Intg (C×100+0.5)÷100
+Locate 1,3,"I TOT A"
+Locate 10,3,Intg (U×100+0.5)÷100
+Locate 1,4,"FI GRAD"
+Locate 10,4,Intg (V×100+0.5)÷100
+Locate 1,5,"FP"
+Locate 10,5,Intg (G×100+0.5)÷100
+Locate 1,6,"P W"
+Locate 10,6,Intg (D×100+0.5)÷100
+Locate 1,7,"Q VAR"
+Locate 10,7,Intg (E×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+ClrText
+Locate 1,1,"S VA"
+Locate 10,1,Intg (F×100+0.5)÷100
+Locate 1,2,"F0 HZ"
+Locate 10,2,Intg (H×100+0.5)÷100
+Locate 1,3,"C NEC µF"
+Locate 10,3,Intg (W×100+0.5)÷100
+Locate 1,4,"Z RES"
+Locate 10,4,Intg (M×100+0.5)÷100
+Locate 19,7,"EXE"
+While Getkey>0:WhileEnd
+While Getkey=0:WhileEnd
+IfEnd
+WhileEnd

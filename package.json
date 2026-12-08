@@ -2,7 +2,7 @@
   "name": "casio-electrotecnia",
   "version": "0.1.0",
   "private": true,
-  "description": "Casio fx-9860GIII Basic programs for electrotecnia exams (polyharmonic circuits, three-phase), with a .g1m builder and a test interpreter",
+  "description": "Casio fx-9860GIII Basic programs for electrotecnia exams (polyharmonic circuits, three-phase, resonance, coupled circuits), with a .g1m builder and a test interpreter",
   "type": "module",
   "scripts": {
     "build": "tsx scripts/build.ts",

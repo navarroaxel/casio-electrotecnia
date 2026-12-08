@@ -1,6 +1,9 @@
 import { newGfx, newMem, runBasic, type Gfx } from "./casioBasic";
 import { POLIARM_LINES } from "../poliarm";
 import { POLITRI_LINES } from "../politri";
+import { ACOPLADO_LINES } from "../acoplado";
+import { RESONAN_LINES } from "../resonan";
+import { DIGIT } from "./screens";
 import { TRIFAS_LINES } from "../trifas";
 import { banco, carga, cargaZ, exit, flow, go, nuevo, solve, tens, vatim, verCarga, type Flow } from "./flows";
 
@@ -54,3 +57,27 @@ describe("the result screens say EXE and nothing is under it", () => {
     expect(check(g)).toBeGreaterThan(0);
   });
 });
+
+describe("RESONAN and ACOPLADO: result screens say EXE, nothing is under it and nothing runs off the 21 columns", () => {
+  test("RESONAN: the five modes", () => {
+    const f0 = 1000 / (2 * Math.PI);
+    let hints = 0;
+    hints += check(run(RESONAN_LINES, [100, 10, 100, 10, f0], [DIGIT[1], DIGIT[0]]));
+    hints += check(run(RESONAN_LINES, [100, 10, 100, 10], [DIGIT[2], DIGIT[0]]));
+    hints += check(run(RESONAN_LINES, [f0, 100], [DIGIT[3], DIGIT[1], DIGIT[0]]));
+    hints += check(run(RESONAN_LINES, [100, 50, 100, 10, f0], [DIGIT[4], DIGIT[0]]));
+    hints += check(run(RESONAN_LINES, [230, 8, 120, 0, 50, 0.95], [DIGIT[5], DIGIT[0]]));
+    expect(hints).toBe(8); // series 2 screens, F0 Q 1, C o L 1, parallel 2, coil 2
+  });
+  test("ACOPLADO: the five modes", () => {
+    let hints = 0;
+    hints += check(run(ACOPLADO_LINES, [100, 2, 25, 50, 5, 20, 50], [DIGIT[1], DIGIT[0]]));
+    hints += check(run(ACOPLADO_LINES, [2, 1, 0, 0], [DIGIT[2], DIGIT[1], DIGIT[0]]));
+    hints += check(run(ACOPLADO_LINES, [100, 60, 160], [DIGIT[2], DIGIT[2], DIGIT[0]]));
+    hints += check(run(ACOPLADO_LINES, [500, 200, 150], [DIGIT[3], DIGIT[0]]));
+    hints += check(run(ACOPLADO_LINES, [1000, 400, 500], [DIGIT[4], DIGIT[0]]));
+    hints += check(run(ACOPLADO_LINES, [220, 50, 2, 100, 3, 80, 40, 20, 0], [DIGIT[5], DIGIT[1], DIGIT[0]]));
+    expect(hints).toBe(7);
+  });
+});
+
