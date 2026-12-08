@@ -291,7 +291,7 @@ export const FASORIAL_LINES = [
 // Data: List 1 / 2 = Re / Im of the phase voltages U_RN, U_SN, U_TN of the source (rms); 3 / 4 = Re / Im of the impedances of
 // the three load elements (phases R S T, or RS ST TR in delta); 5 / 6 = line currents; 7 / 8 = voltage on each element;
 // List 9 = {P, Q, S, Re / Im of I_N (4 wires) or of the displacement U_N'N (3 wires), …, element currents at 10-15};
-// List 10 = {connection 1 = star 4 wires, 2 = star 3 wires, 3 = delta}. They persist: 0 = new, 1 = go on.
+// List 10 = {connection 1 = star 4 wires, 2 = star 3 wires, 3 = delta}. They persist: 1 = NUEVOS, 2 = SEGUIR GUARDADOS.
 // CARGA, option 4: up to 3 balanced loads in parallel (a motor and lamps, …), each by its P in kW and cos φ (a negative cos φ is a
 // capacitive load). P and Q add up (Q = P·tan φ) and the total is the symmetric load of the three phases: with S = P + jQ per phase
 // (a third of the total) and U the voltage on the element, Z = U²/S* = U²·(P + jQ)/(P² + Q²), with no angle needed.

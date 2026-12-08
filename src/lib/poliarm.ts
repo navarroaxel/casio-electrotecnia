@@ -27,7 +27,7 @@ export const POLIARM_NAME = "POLIARM";
 
 // Data: List 1 = order h, 2 / 3 = Re / Im of U_h (rms), 4 / 5 = Re / Im of the load current I_h (rms), up to 7 harmonics;
 // 6 / 7 / 8 = R, XL, XC at the fundamental of up to 3 linear branches; List 9 = results; List 10 = {harmonics, branches, f,
-// % to compensate, factor peak→rms, …}. They persist: 0 = new the first time, 1 = go on.
+// % to compensate, factor peak→rms, …}. They persist: 1 = new the first time, 2 = go on.
 export const POLIARM_LINES = [
   ...pickMenu({ title: "DATOS", items: ["NUEVOS", "SEGUIR GUARDADOS"], choice: "A" }),
   // EXIT is "seguir": it never wipes the stored data
